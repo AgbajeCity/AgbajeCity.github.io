@@ -384,7 +384,7 @@ dash:"The health worker sees a screened referral, not a raw call.",
 urgent:"A danger sign skips the AI entirely. The health worker must call within one hour.",
 side:"Side effects are why most women stop. Here she gets reassurance and a follow-up.",
 end:"She hangs up. Nothing stays on the phone.",
-fr:"The same service switches between English and French at the press of a key.",frRules:"The same WHO checks, the same privacy, in either language.",dial2:"A danger sign is different."},
+fr:"The same service switches between English and French at the press of a key.",frRules:"The same WHO checks, the same privacy, in either language.",dial2:"A danger sign is different.",q2:"Under twenty. A baby born five weeks ago. Breastfeeding. No high blood pressure.",urg1:"She chooses urgent help, and reports strong pain with a missed period.",frQ:"Same short code, same three questions, now in English.",bye:"HealthDrive. Private family planning advice, on the phone she already owns."},
 card1:{h:'Family Planning <span>Navigator</span>',p:"Private family planning advice on the phone she already owns, with a health worker one step behind it.",s:[["0","internet needed"],["1","short code"],["WHO","eligibility rules"],["24 h","to a health worker"]],f:"HealthDrive Technologies · Kigali · Prototype demo"},
 card2:{h:'Built on <span>proof</span>',p:"HealthDrive already runs on basic phones in the field.",s:[["1,247","sessions"],["78%","active at 90 days"],["50","patients, 12 health workers"],["2026","peer-reviewed study"]],f:"IJISRT 2026 · DOI 10.38124/ijisrt/26apr2523 · Most Entrepreneurial Research Award, 2nd Primary Health Care Congress, Amref"}
 },
@@ -465,7 +465,7 @@ dash:"L'agente de santé reçoit une orientation triée, pas un appel brut.",
 urgent:"Un signe de danger passe avant l'IA. L'agente doit rappeler dans l'heure.",
 side:"Les effets secondaires font abandonner la plupart des femmes. Ici, elle est rassurée et suivie.",
 end:"Elle raccroche. Rien ne reste sur le téléphone.",
-fr:"Le même service passe du français à l'anglais d'une simple touche.",frRules:"Les mêmes règles de l'OMS, la même confidentialité, dans les deux langues.",dial2:"Un signe de danger, c'est différent."},
+fr:"Le même service passe du français à l'anglais d'une simple touche.",frRules:"Les mêmes règles de l'OMS, la même confidentialité, dans les deux langues.",dial2:"Un signe de danger, c'est différent.",q2:"Moins de vingt ans. Un bébé né il y a cinq semaines. Elle allaite. Pas d'hypertension.",urg1:"Elle choisit l'aide urgente et signale une forte douleur avec un retard de règles.",frQ:"Même code court, mêmes trois questions, cette fois en français.",bye:"HealthDrive. Des conseils de planification familiale en privé, sur le téléphone qu'elle possède déjà."},
 card1:{h:'Navigateur <span>Planification Familiale</span>',p:"Des conseils de planification familiale en privé, sur le téléphone qu'elle possède déjà, avec une agente de santé juste derrière.",s:[["0","internet requis"],["1","code court"],["OMS","critères d'éligibilité"],["24 h","pour parler à une agente"]],f:"HealthDrive Technologies · Kigali · Démo du prototype"},
 card2:{h:'Bâti sur des <span>preuves</span>',p:"HealthDrive fonctionne déjà sur des téléphones simples, sur le terrain.",s:[["1 247","sessions"],["78 %","actifs à 90 jours"],["50","patients, 12 agents de santé"],["2026","étude évaluée par les pairs"]],f:"IJISRT 2026 · DOI 10.38124/ijisrt/26apr2523 · Prix de la recherche la plus entrepreneuriale, 2e Congrès des soins de santé primaires, Amref"}
 }};
@@ -675,7 +675,7 @@ const SCEN={
    await say("dial",600);dialType("*384*7#");await W(1500);press("CALL");await W(2300);
    await say("welcome",3600);await keys(["1","SEND"]);await W(900);
    await say("menu",2600);await keys(["1","SEND"]);await W(900);
-   await say("q",1400);await keys(["1","SEND"]);await W(1100);await keys(["1","SEND"]);await W(1100);await keys(["1","SEND"]);await W(1100);await keys(["2","SEND"]);await W(1100);await keys(["2","SEND"]);await W(1400);
+   await say("q",1400);cap("q2");await keys(["1","SEND"]);await W(1100);await keys(["1","SEND"]);await W(1100);await keys(["1","SEND"]);await W(1100);await keys(["2","SEND"]);await W(1100);await keys(["2","SEND"]);await W(Math.max(1400,(window.DUR&&window.DUR[L].q2||0)-5200));
    await say("rules",4800);spot("#engine");await W(1200);
    spot("#phone");await say("result",4200);
    await keys(["1","SEND"]);await say("book",3000);
@@ -687,7 +687,7 @@ const SCEN={
    spot("#engine");await say("rules",5200);spot("#phone");await say("result",3800);await keys(["2","SEND"]);spot("#dash");await say("dash",4200)},
  side:async()=>{spot("#phone");dialType("*384*7#");await W(1300);press("CALL");await W(2200);await keys(["1","SEND"]);await W(700);await keys(["2","SEND"]);await W(900);await keys(["1","SEND"]);await W(900);await keys(["1","SEND"]);await W(1000);
    spot("#engine");await say("side",5400);spot("#phone");await keys(["2","SEND"]);spot("#dash");await say("dash",4200)},
- urgent:async()=>{spot("#phone");dialType("*384*7#");await W(1300);press("CALL");await W(2200);await keys(["1","SEND"]);await W(700);await keys(["5","SEND"]);await W(1200);await keys(["1","SEND"]);await W(600);
+ urgent:async()=>{spot("#phone");dialType("*384*7#");await W(1300);press("CALL");await W(2200);await keys(["1","SEND"]);await W(700);await keys(["5","SEND"]);await say("urg1",1200);await keys(["1","SEND"]);await W(600);
    spot("#dash");await say("urgent",5600);spot("#engine");await W(2200)},
  missed:async()=>{spot("#phone");dialType("*384*7#");await W(1300);press("CALL");await W(2200);await keys(["1","SEND"]);await W(700);await keys(["3","SEND"]);await W(1000);await keys(["2","SEND"]);await W(2600);await keys(["1","SEND"]);await W(1400);await keys(["2","SEND"]);await W(2600);spot("#dash");await W(2500)},
  ec:async()=>{spot("#phone");dialType("*384*7#");await W(1300);press("CALL");await W(2200);await keys(["1","SEND"]);await W(700);await keys(["4","SEND"]);await W(1200);await keys(["2","SEND"]);await W(2800);await keys(["1","SEND"]);spot("#dash");await W(3000)},
@@ -708,9 +708,9 @@ async function runScenario(name,{titles=false,frOutro=false}={}){
 async function film(){if(running)return;running=true;abort=false;fullReset(true);
  try{await card(1,5600);await SCEN.young();press("END");await say("end",3000);spot(null);cap(null);await W(500);
   fullReset(true,true);await say("dial2",1800);await SCEN.urgent();press("END");await W(1600);cap(null);
-  const L0=L;await frSegment();cap(null);setLang(L0);await card(2,6500)}catch(e){}cap(null);spot(null);running=false}
+  const L0=L;await frSegment();cap(null);setLang(L0);await card(2,6500);cap(null)}catch(e){}cap(null);spot(null);running=false}
 async function frSegment(){cap(null);await W(500);setLang(L==="en"?"fr":"en");await say("fr",3200);
- fullReset(true,true);spot("#phone");dialType("*384*7#");await W(1300);press("CALL");await W(2400);await keys(["1","SEND"]);await W(2600);await keys(["1","SEND"]);await W(900);await keys(["1","SEND"]);await W(900);await keys(["2","SEND"]);await W(900);await keys(["2","SEND"]);await W(900);await keys(["2","SEND"]);await W(1200);spot("#engine");await say("frRules",4200);spot("#phone");await W(1500);press("END");await W(2200);spot(null)}
+ fullReset(true,true);spot("#phone");cap("frQ");dialType("*384*7#");await W(Math.max(1300,(window.DUR&&window.DUR[L].frQ||0)-2200));press("CALL");await W(2400);await keys(["1","SEND"]);await W(2600);await keys(["1","SEND"]);await W(900);await keys(["1","SEND"]);await W(900);await keys(["2","SEND"]);await W(900);await keys(["2","SEND"]);await W(900);await keys(["2","SEND"]);await W(1200);spot("#engine");await say("frRules",4200);spot("#phone");await W(1500);press("END");await W(2200);spot(null)}
 function fullReset(keepLang,keepCases){abort=false;st=null;dial="";ctx={};input="";clearEngine();if(!keepCases){seedCases();barVals=[];["#k1","#k2","#k3","#k4"].forEach((s,i)=>$(s+" b").textContent=[12,4,0,0][i]);renderQueue();renderBars()}idle();spot(null);cap(null)}
 
 /* ================= wiring ================= */
