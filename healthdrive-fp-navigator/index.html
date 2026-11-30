@@ -63,6 +63,12 @@ main{display:grid;grid-template-columns:430px 1fr 1fr;gap:22px;padding:20px 28px
 .spot{transition:box-shadow .5s,border-color .5s}
 .spot.lit{border-color:rgba(31,209,178,.8);box-shadow:0 0 0 4px rgba(31,209,178,.16),0 20px 60px rgba(31,209,178,.15)}
 
+
+/* ===== film camera ===== */
+body.cam{overflow:hidden}
+body.cam .app{transform-origin:0 0;transition:transform 1.2s cubic-bezier(.65,0,.35,1)}
+body.cam .app main>section,body.cam .app header,body.cam .app footer{transition:opacity .9s ease}
+body.cam.focus .app main>section:not(.camT),body.cam.focus .app header,body.cam.focus .app footer{opacity:.07}
 /* ===== phone ===== */
 .phonewrap{display:flex;flex-direction:column;align-items:center;gap:10px;flex:1;min-height:0;justify-content:flex-start}
 .phone{width:318px;border-radius:44px 44px 54px 54px;padding:20px 20px 22px;position:relative;
@@ -678,7 +684,19 @@ function fillScenarios(){const s=t().scen,sel=$("#scenario"),v=sel.value||"young
 /* ================= presenter ================= */
 const W=ms=>new Promise(r=>setTimeout(r,ms));
 let running=false,abort=false,speed=1;
-function spot(sel){document.querySelectorAll(".spot").forEach(e=>e.classList.remove("lit"));if(sel)$(sel).classList.add("lit")}
+function spot(sel){document.querySelectorAll(".spot").forEach(e=>e.classList.remove("lit"));if(sel)$(sel).classList.add("lit");cam(sel)}
+const CAMCROP={"#phone":{top:0,h:.74},"#engine":{top:0,h:.62},"#dash":{top:0,h:.56}};
+function cam(sel){if(!document.body.classList.contains("cam"))return;const a=$(".app");
+ document.querySelectorAll(".camT").forEach(e=>e.classList.remove("camT"));
+ if(!sel||!CAMCROP[sel]){a.style.transform="";document.body.classList.remove("focus");return}
+ const el=$(sel),sec=el.closest("section");if(sec)sec.classList.add("camT");document.body.classList.add("focus");
+ const prev=a.style.transform;a.style.transition="none";a.style.transform="";
+ const ar=a.getBoundingClientRect(),r=el.getBoundingClientRect(),z=parseFloat(document.body.style.zoom)||1;
+ a.style.transform=prev;void a.offsetWidth;a.style.transition="";
+ const c=CAMCROP[sel],x=(r.left-ar.left)/z,w=r.width/z,y=(r.top-ar.top)/z+r.height/z*c.top,h=r.height/z*c.h;
+ const AH=860,pad=34,sc=Math.min(1920/(w+2*pad),AH/(h+2*pad),2.2);
+ const tx=(1920-w*sc)/2-x*sc,ty=(AH-h*sc)/2-y*sc+18;
+ a.style.transform=`translate(${tx}px,${ty}px) scale(${sc})`}
 window.CAPLOG=[];function cap(key,label){const c=$("#caption");if(!key){c.classList.remove("on");return}window.CAPLOG.push({k:key,l:L,t:Date.now(),txt:t().cap[key]});c.innerHTML=(label?`<small>${label}</small>`:"")+t().cap[key];c.classList.add("on")}
 async function keys(seq,gap=380){for(const k of seq){if(abort)throw 0;press(k);await W(gap*speed)}}
 window.DUR=null;const dms=(k,ms)=>{const d=window.DUR&&window.DUR[L]&&window.DUR[L][k];return d?Math.max(ms,d+450):ms};
@@ -691,7 +709,7 @@ const SCEN={
    await say("welcome",3600);await keys(["1","SEND"]);await W(900);
    await say("menu",2600);await keys(["1","SEND"]);await W(900);
    await say("q",1400);cap("q2");await keys(["1","SEND"]);await W(1100);await keys(["1","SEND"]);await W(1100);await keys(["1","SEND"]);await W(1100);await keys(["2","SEND"]);await W(1100);await keys(["2","SEND"]);await W(Math.max(1400,(window.DUR&&window.DUR[L].q2||0)-5200));
-   await say("rules",4800);spot("#engine");await W(1200);
+   spot("#engine");await say("rules",4800);await W(700);
    spot("#phone");await say("result",4200);
    await keys(["1","SEND"]);await say("book",3000);
    spot("#dash");await say("dash",4600);
@@ -749,7 +767,7 @@ $("#theme").onclick=()=>setTheme(TH==="dark"?"light":"dark");
 window.HD={film,setTheme,runScenario,setLang,fullReset,card,set speed(v){speed=v}};
 const P=new URLSearchParams(location.search);if(P.get("lang"))L=P.get("lang");
 function fit(){const z=Math.min(innerWidth/1920,innerHeight/1080);document.body.style.zoom=z;document.body.style.width=(1920)+'px';document.body.style.height=(1080)+'px';document.body.style.margin='0 auto'}addEventListener('resize',fit);fit();
-window.setTheme=setTheme;if(P.get("theme"))TH=P.get("theme");seedCases();setLang(L);setTheme(TH);idle();
+window.setTheme=setTheme;if(P.get("cam"))document.body.classList.add("cam");if(P.get("theme"))TH=P.get("theme");seedCases();setLang(L);setTheme(TH);idle();
 if(P.get("auto")){setTimeout(()=>runScenario(P.get("auto"),{titles:P.get("titles")==="1",frOutro:P.get("fr")==="1"}),800)}
 </script>
 </body>
